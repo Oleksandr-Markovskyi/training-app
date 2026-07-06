@@ -37,7 +37,12 @@ describe("volumeByMuscle", () => {
   });
 
   it("ranks the highest-volume group first and tags it high (>=75%)", () => {
-    expect(result[0].group).toBe("Chest");
+    // A2 (2026-07-05) adds Seated Row (36x20+41x15+45x12=1875) and Lat
+    // Pulldown (32x20+36x15+41x12=1672) to A's existing Back total (Seated
+    // Row 1875 + Lat Pulldown (Behind Neck) 1590 = 3465), making Back
+    // (3465+1875+1672=7012) the new highest-volume group, ahead of Chest's
+    // unchanged 3592.
+    expect(result[0].group).toBe("Back");
     expect(result[0].pct).toBe(100);
     expect(result[0].tag).toBe("high");
   });
@@ -73,14 +78,17 @@ describe("volumeByMuscle", () => {
 describe("balance", () => {
   it("splits front/back and upper/lower volume, classifying composite groups correctly", () => {
     const result = balance(completed);
-    // Hand-computed: front total 16805.5 / grand total 25216 = 66.66% -> 67.
-    // upper total 16817.5 / grand total 25216 = 66.69% -> 67 (both round the
-    // same by coincidence; verified independently via two summation paths).
+    // A2 (2026-07-05) adds volume to several groups (front: Adductors,
+    // Quadriceps; back: Back, Hip Abductors), shifting the balance from the
+    // pre-A2 67/33 front/back split. Grand total is now 36625; summed via
+    // volumeByMuscle()'s per-group output (not hand-derived from source
+    // data): front total 22047.5 / 36625 = 60.20% -> 60; upper total
+    // 21661.5 / 36625 = 59.16% -> 59.
     expect(result).toEqual({
-      frontPct: 67,
-      backPct: 33,
-      upperPct: 67,
-      lowerPct: 33,
+      frontPct: 60,
+      backPct: 40,
+      upperPct: 59,
+      lowerPct: 41,
     });
   });
 });

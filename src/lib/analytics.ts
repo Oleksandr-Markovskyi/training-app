@@ -105,6 +105,20 @@ export const CANONICAL_GROUP: Record<
     isFront: true,
     isUpper: true,
   },
+  // Not in the mockup's original taxonomy (Abductor Machine/2026-07-05
+  // session). Judgment call: gluteus medius/minimus and TFL are lateral/
+  // posterior hip muscles, grouped with the other lower-body posterior-chain
+  // entries here (front=false, upper=false), mirroring Adductors' opposite
+  // (medial/anterior-ish) classification.
+  "Hip Abductors": {
+    name: {
+      ru: "Отводящие мышцы бедра",
+      en: "Hip Abductors",
+      de: "Hüftabduktoren",
+    },
+    isFront: false,
+    isUpper: false,
+  },
 };
 
 function canonicalGroup(rawGroup: string) {
