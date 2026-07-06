@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050506;
+  --surface: #121417;
+  --surface-2: #0b0c0e;
+  --accent: #c8ff2f;
+  --danger: #ff5a3c;
+  --danger-soft: #ff8a72;
+  --muted: #8b9096;
+  --ink: #f2f4f3;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+
+  --radius-control: 16px;
+  --radius-card: 20px;
+  --radius-frame: 26px;
+
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.scr::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.scr {
+  scrollbar-width: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
